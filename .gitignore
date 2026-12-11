@@ -1,0 +1,17 @@
+node_modules/
+.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.key
+*.pem
+*.p12
+*.pfx
+*token*
+*TOKEN*
+.wa_verify_token
+secure/
+dns-backups/
+*.log
