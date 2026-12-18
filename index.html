@@ -62,8 +62,10 @@
         <a href="https://map.voiceless.in/">District Map</a>
         <a href="check/">Schemes</a>
         <a href="#quick-actions">RTI &amp; Grievance</a>
+        <a href="#partner-intake">Partner / Pilot</a>
         <a href="tel:112" class="nav-sos">Emergency 112</a>
       </nav>
+      <span id="vlAuthSlot"><button type="button" class="vl-auth-btn" id="vlBtnOpenAuth">Sign In</button></span>
       <div class="lang-switcher" role="group" aria-label="Quick language toggle">
         <button type="button" class="lang-seg active" data-quick-lang="en" aria-pressed="true">EN</button>
         <button type="button" class="lang-seg" data-quick-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
@@ -254,6 +256,38 @@
     <p class="hint" id="t-minorNote" hidden>Read-only mode: nothing is saved on this phone and your questions are not sent to AI. Ask a parent or guardian to help you.</p>
     <p class="hint"><a id="chatLink" href="#">Open the full chat</a></p>
   </details>
+
+  <section class="vl-intake-band" id="partner-intake" aria-labelledby="vl-intake-h">
+    <div class="vl-intake-grid">
+      <div>
+        <div class="vl-eyebrow">PILOT · NGO · LEGAL-AID · GRANT INTAKE</div>
+        <h2 id="vl-intake-h">Partner with Voiceless or join the district pilot</h2>
+        <p class="vl-sub">Running a legal-aid clinic, civic NGO, CSR program, or citizen helpdesk? Submit your details below and we will reach out with pilot access and open data integration.</p>
+        <p class="vl-sub" style="font-size:13px">Submissions are saved securely in our persistent intake database — never lost. You can also <a href="waitlist.html">join the Kannada / Hindi / English pilot waitlist</a>.</p>
+      </div>
+      <form id="vlPartnerForm" novalidate>
+        <div class="vl-row2">
+          <div class="vl-f"><label for="vl-name">Your name *</label><input id="vl-name" name="name" type="text" required placeholder="Priya Nair" autocomplete="name"></div>
+          <div class="vl-f"><label for="vl-email">Email address *</label><input id="vl-email" name="email" type="email" required placeholder="priya@ngo.org" autocomplete="email"></div>
+        </div>
+        <div class="vl-row2">
+          <div class="vl-f"><label for="vl-org">Organization / District</label><input id="vl-org" name="organization" type="text" placeholder="Bengaluru Legal Aid / Ward 84"></div>
+          <div class="vl-f"><label for="vl-role">Inquiry type</label>
+            <select id="vl-role" name="role">
+              <option value="NGO / Legal-Aid Partner">NGO / Legal-Aid Partner</option>
+              <option value="CSR / Grant Funder">CSR / Grant Funder</option>
+              <option value="Bengaluru Urban Citizen Pilot">Bengaluru Urban Citizen Pilot</option>
+              <option value="District Data / RTI Feedback">District Data / RTI Feedback</option>
+            </select>
+          </div>
+        </div>
+        <div class="vl-f"><label for="vl-msg">How can Voiceless help?</label><textarea id="vl-msg" name="message" rows="2" placeholder="Districts, languages, or RTI/scheme workflows you want to support..."></textarea></div>
+        <button type="submit" class="vl-submit">Submit Intake Request</button>
+        <div class="vl-msg" id="vlPartnerMsg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -263,7 +297,7 @@
     <p class="small"><a id="t-waitlist" href="waitlist.html">Bengaluru Urban pilot: join the waitlist</a></p>
     <p id="t-minorFoot" class="small">Under 18? Use Voiceless with a parent or guardian. In Settings, tick "I am under 18" and nothing is saved.</p>
     <p id="t-footerData" class="small">Data: Census 2011, NFHS-6, PLFS 2025, Jal Jeevan Mission, IMD, RBI, NITI Aayog, State and central government websites.</p>
-    <p id="t-privacyLine" class="small">No sign-in, no ads, no tracking.</p>
+    <p id="t-privacyLine" class="small">Free to browse without sign-in; optional account to save requests. No ads, no tracking.</p>
     <p class="small links"><a id="mapLink" href="https://map.voiceless.in/">My District map</a> · <a href="check/">Scheme checker</a> · <a href="https://map.voiceless.in/api/">Open data API</a> · <a href="funding.json">Funding manifest</a> · <a id="t-privacyLink" href="privacy.html">Privacy</a> · <a id="t-aboutLink" href="privacy.html#about">About / Contact</a> · <a href="https://github.com/manish-aarmy/india-civ-map">Source code</a></p>
   </div>
 </footer>
@@ -323,5 +357,6 @@
       });
     })();
   </script>
+<script src="intake-auth.js" defer></script>
 </body>
 </html>
