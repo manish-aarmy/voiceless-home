@@ -263,6 +263,7 @@
         <div class="vl-eyebrow">PILOT · NGO · LEGAL-AID · GRANT INTAKE</div>
         <h2 id="vl-intake-h">Partner with Voiceless or join the district pilot</h2>
         <p class="vl-sub">Running a legal-aid clinic, civic NGO, CSR program, or citizen helpdesk? Submit your details below and we will reach out with pilot access and open data integration.</p>
+        <div class="vl-book-row" style="margin:14px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:10px"><button type="button" class="vl-book-btn" data-book-meeting data-booking-product="voiceless" data-booking-theme="voiceless" style="display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:10px;border:1.5px solid #162646;background:#fff;color:#162646;font:700 15px/1.2 'Instrument Sans',system-ui,sans-serif;cursor:pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Book a Partner Call</button><span style="font-size:13px;color:#555A62">Pick a 30-min slot, Mon&ndash;Fri 10:00&ndash;19:00 IST</span></div>
         <p class="vl-sub" style="font-size:13px">Submissions are saved securely in our persistent intake database — never lost. You can also <a href="waitlist.html">join the Kannada / Hindi / English pilot waitlist</a>.</p>
       </div>
       <form id="vlPartnerForm" novalidate>
@@ -295,6 +296,7 @@
     <p class="nog"><b>Not an official Government of India website.</b> AI-built and AI-developed: mistakes are possible.</p>
     <p id="t-noticeLong" class="small">AI-built and AI-developed: mistakes are possible. Not an official Government of India website.</p>
     <p class="small"><a id="t-waitlist" href="waitlist.html">Bengaluru Urban pilot: join the waitlist</a></p>
+    <p class="small"><button type="button" data-book-meeting data-booking-product="voiceless" data-booking-theme="voiceless" style="background:none;border:none;padding:6px 0;min-height:44px;color:inherit;font:inherit;text-decoration:underline;cursor:pointer">Book a Meeting with the Voiceless team</button></p>
     <p id="t-minorFoot" class="small">Under 18? Use Voiceless with a parent or guardian. In Settings, tick "I am under 18" and nothing is saved.</p>
     <p id="t-footerData" class="small">Data: Census 2011, NFHS-6, PLFS 2025, Jal Jeevan Mission, IMD, RBI, NITI Aayog, State and central government websites.</p>
     <p id="t-privacyLine" class="small">Free to browse without sign-in; optional account to save requests. No ads, no tracking.</p>
@@ -358,5 +360,6 @@
     })();
   </script>
 <script src="intake-auth.js" defer></script>
+<script src="booking-widget.js" defer data-booking-product="voiceless" data-booking-theme="voiceless"></script>
 </body>
 </html>
