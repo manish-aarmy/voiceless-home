@@ -171,34 +171,89 @@
   }
 
   // ---------- Google ----------
+  var G_LOGO = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.7 24c0-1.6.3-3.1.8-4.6l-7.9-6.2A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.3 0 11.6-2.1 15.5-5.7l-7.7-6c-2.1 1.4-4.8 2.3-7.8 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.5 42.6 14.6 48 24 48z"/></svg>';
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var existing = document.querySelector('script[src="' + src + '"]');
+      if (existing && existing.dataset.auxLoaded === "1") { resolve(); return; }
+      var s = existing || document.createElement("script");
+      s.addEventListener("load", function () { s.dataset.auxLoaded = "1"; resolve(); });
+      s.addEventListener("error", function () { reject(new Error("load failed")); });
+      if (!existing) { s.src = src; s.async = true; document.head.appendChild(s); }
+    });
+  }
+  function makeGoogleBox(container) {
+    var box = document.createElement("div");
+    box.className = "aux-google";
+    box.innerHTML = '<div class="aux-or">or</div><div class="aux-g-render"></div><div class="aux-msg" role="status" aria-live="polite"></div>';
+    container.appendChild(box);
+    return box;
+  }
+  function finishGoogle(box, body, onCredential) {
+    var msg = box.querySelector(".aux-msg");
+    msg.textContent = "Signing in with Google..."; msg.className = "aux-msg";
+    api("/auth/google", body).then(function (r) {
+      if (!r.ok) { msg.textContent = detail(r.data, "Google sign-in failed."); msg.className = "aux-msg err"; return; }
+      if (r.data && r.data.token) setTok(r.data.token);
+      onCredential(r.data);
+    }).catch(function () { msg.textContent = "Network error during Google sign-in."; msg.className = "aux-msg err"; });
+  }
+  function setupGoogleGis(container, cid, onCredential) {
+    var box = makeGoogleBox(container);
+    var render = function () {
+      if (!window.google || !google.accounts || !google.accounts.id) return;
+      google.accounts.id.initialize({ client_id: cid, callback: function (resp) {
+        finishGoogle(box, { credential: resp.credential }, onCredential);
+      } });
+      google.accounts.id.renderButton(box.querySelector(".aux-g-render"), { theme: "outline", size: "large", text: "continue_with", width: Math.min(360, container.clientWidth || 320) });
+    };
+    if (window.google && google.accounts) { render(); return; }
+    loadScript("https://accounts.google.com/gsi/client").then(render).catch(function () {});
+  }
+  function setupGoogleFirebase(container, fb, onCredential) {
+    if (!document.getElementById("aux-fb-style")) {
+      var st = document.createElement("style");
+      st.id = "aux-fb-style";
+      st.textContent = ".aux-g-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:360px;margin:0 auto;padding:10px 16px;border-radius:10px;border:1px solid #dadce0;background:#fff;color:#1f1f1f;font:500 14px/20px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer}.aux-g-btn:hover{background:#f7f8f8}.aux-g-btn:focus-visible{outline:2px solid #4f46e5;outline-offset:2px}.aux-g-btn[disabled]{opacity:.6;cursor:progress}";
+      document.head.appendChild(st);
+    }
+    var box = makeGoogleBox(container);
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "aux-g-btn";
+    btn.innerHTML = G_LOGO + '<span>Continue with Google</span>';
+    box.querySelector(".aux-g-render").appendChild(btn);
+    btn.addEventListener("click", function () {
+      var msg = box.querySelector(".aux-msg");
+      btn.disabled = true;
+      msg.textContent = "Opening Google sign-in..."; msg.className = "aux-msg";
+      var v = "https://www.gstatic.com/firebasejs/10.14.1/";
+      Promise.all([loadScript(v + "firebase-app-compat.js"), loadScript(v + "firebase-auth-compat.js")]).then(function () {
+        if (!firebase.apps.length) firebase.initializeApp({ apiKey: fb.apiKey, authDomain: fb.authDomain, projectId: fb.projectId, appId: fb.appId || undefined });
+        var provider = new firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        return firebase.auth().signInWithPopup(provider);
+      }).then(function (cred) {
+        return cred.user.getIdToken();
+      }).then(function (idToken) {
+        btn.disabled = false;
+        finishGoogle(box, { credential: idToken, provider: "firebase" }, onCredential);
+      }).catch(function (e) {
+        btn.disabled = false;
+        var code = (e && e.code) || "";
+        if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") { msg.textContent = ""; return; }
+        msg.textContent = code === "auth/unauthorized-domain" ? "Google sign-in is not enabled for this domain yet." : "Google sign-in could not be completed. Please try again.";
+        msg.className = "aux-msg err";
+      });
+    });
+  }
   function setupGoogle(container, onCredential) {
     if (!container) return;
     fetch(CFG.api + "/auth/config", { credentials: "include" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (cfg) {
       var cid = cfg && cfg.google_client_id;
-      if (!cid) return;
-      var box = document.createElement("div");
-      box.className = "aux-google";
-      box.innerHTML = '<div class="aux-or">or</div><div class="aux-g-render"></div><div class="aux-msg" role="status" aria-live="polite"></div>';
-      container.appendChild(box);
-      var render = function () {
-        if (!window.google || !google.accounts || !google.accounts.id) return;
-        google.accounts.id.initialize({ client_id: cid, callback: function (resp) {
-          var msg = box.querySelector(".aux-msg");
-          msg.textContent = "Signing in with Google..."; msg.className = "aux-msg";
-          api("/auth/google", { credential: resp.credential }).then(function (r) {
-            if (!r.ok) { msg.textContent = detail(r.data, "Google sign-in failed."); msg.className = "aux-msg err"; return; }
-            if (r.data && r.data.token) setTok(r.data.token);
-            onCredential(r.data);
-          }).catch(function () { msg.textContent = "Network error during Google sign-in."; msg.className = "aux-msg err"; });
-        } });
-        google.accounts.id.renderButton(box.querySelector(".aux-g-render"), { theme: "outline", size: "large", text: "continue_with", width: Math.min(360, container.clientWidth || 320) });
-      };
-      if (window.google && google.accounts) { render(); return; }
-      var s = document.createElement("script");
-      s.src = "https://accounts.google.com/gsi/client";
-      s.async = true; s.defer = true;
-      s.onload = render;
-      document.head.appendChild(s);
+      if (cid) { setupGoogleGis(container, cid, onCredential); return; }
+      var fb = cfg && cfg.firebase;
+      if (fb && fb.apiKey && fb.authDomain && fb.projectId) setupGoogleFirebase(container, fb, onCredential);
     }).catch(function () {});
   }
 
