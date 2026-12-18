@@ -154,6 +154,25 @@
     </div>
   </section>
 
+  <!-- 60-SECOND LIVE WALKTHROUGH (click-to-play: poster only until Play, 0 bytes of MP4 on initial load) -->
+  <section id="walkthrough" class="demo-walkthrough" aria-labelledby="walkthroughTitle">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">SEE IT IN ACTION &middot; 53 SECONDS</div>
+        <h2 id="walkthroughTitle" class="section-title">Watch 60-Second Live Walkthrough</h2>
+        <p class="demo-walkthrough-sub">A real screen recording of voiceless.in: switch language, use voice, open the 790-district map with office-level desks, check scheme eligibility, and copy an RTI template. AI-built &middot; Not an official Government of India website.</p>
+      </div>
+    </div>
+    <div class="demo-frame" data-demo-video="/videos/civi-demo.mp4" data-demo-poster="/videos/civi-demo-poster.webp" data-demo-label="Voiceless Civi 53-second live product walkthrough">
+      <button type="button" class="demo-play" aria-label="Play the 53-second Voiceless live walkthrough video">
+        <img src="/videos/civi-demo-poster.webp" alt="My District map showing Bengaluru Urban with district details and links to legal aid, RTI writer and schemes" width="1280" height="720" loading="lazy" decoding="async">
+        <span class="demo-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11.04-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14z"/></svg></span>
+        <span class="demo-play-tag" aria-hidden="true">&#9654; Play &middot; 0:53</span>
+      </button>
+      <noscript><video controls playsinline preload="none" poster="/videos/civi-demo-poster.webp" width="1280" height="720" aria-label="Voiceless Civi 53-second live product walkthrough"><source src="/videos/civi-demo.mp4" type="video/mp4"></video></noscript>
+    </div>
+  </section>
+
   <section id="answer" class="answer" aria-live="polite" aria-atomic="false" hidden></section>
 
   <section id="quick-actions" aria-labelledby="qaHeading">
@@ -275,5 +294,34 @@
 <noscript><div class="noscript">This page needs JavaScript. <b>AI-built and AI-developed: mistakes are possible. Not an official Government of India product.</b> Open the <a href="https://map.voiceless.in/">My District map</a>.</div></noscript>
 <script type="module" src="app.js"></script>
 <script type="module" src="civi-ui.js"></script>
-<script src="/visits-config.js" defer></script><script src="/visits.js" defer></script></body>
+<script src="/visits-config.js" defer></script><script src="/visits.js" defer></script>  <script>
+    // Click-to-play: the <video> element is created only after Play is pressed,
+    // so initial page load downloads 0 bytes of the MP4.
+    (function () {
+      document.querySelectorAll(".demo-frame[data-demo-video]").forEach(function (frame) {
+        var btn = frame.querySelector(".demo-play");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          var v = document.createElement("video");
+          v.controls = true;
+          v.playsInline = true;
+          v.setAttribute("playsinline", "");
+          v.preload = "metadata";
+          v.poster = frame.getAttribute("data-demo-poster");
+          v.setAttribute("aria-label", frame.getAttribute("data-demo-label") || "Product walkthrough");
+          var s = document.createElement("source");
+          s.src = frame.getAttribute("data-demo-video");
+          s.type = "video/mp4";
+          v.appendChild(s);
+          frame.replaceChild(v, btn);
+          var ns = frame.querySelector("noscript");
+          if (ns) ns.remove();
+          v.focus({ preventScroll: true });
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        });
+      });
+    })();
+  </script>
+</body>
 </html>

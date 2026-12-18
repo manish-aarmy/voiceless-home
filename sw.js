@@ -25,6 +25,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(req.url);
   if (u.origin !== self.location.origin && u.origin !== dataOrigin) return; // AI providers, voice, other sites: never cached
   if (u.pathname.endsWith('/sw.js')) return;
+  if (req.headers.has('range') || /\.(mp4|webm|m4v)$/i.test(u.pathname)) return; // video: let the browser stream byte ranges directly (never cache media)
   e.respondWith(fetch(req).then(r => {
     if (r.ok && (r.type === 'basic' || r.type === 'cors')) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
     return r;
