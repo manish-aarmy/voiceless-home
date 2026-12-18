@@ -235,7 +235,7 @@ function feedbackRow(topic) {
 
 function showCard(card, sayText, sayLocale, topic = 'other', shareText = sayText) {
   const box = $('#answer'), hist = $('#history');
-  if (!box.hidden && box.firstChild) { const old = box.cloneNode(true); old.removeAttribute('id'); old.removeAttribute('aria-live'); old.hidden = false; old.querySelector('.controls')?.remove(); hist.prepend(old); $('#historyBox').hidden = false; while (hist.children.length > 5) hist.lastChild.remove(); }
+  if (!box.hidden && box.firstChild && box.dataset.kind !== 'civi-loading') { const old = box.cloneNode(true); old.removeAttribute('id'); old.removeAttribute('aria-live'); old.hidden = false; old.querySelector('.controls')?.remove(); hist.prepend(old); $('#historyBox').hidden = false; while (hist.children.length > 5) hist.lastChild.remove(); }
   box.textContent = ''; box.className = card.className; box.dataset.kind = card.dataset.kind || ''; box.dataset.engine = card.dataset.engine || '';
   box.dataset.tile = card.dataset.tile || '';
   for (const c of [...card.childNodes]) box.append(c);
@@ -300,6 +300,70 @@ function renderChat(q, a) {
   return { card, englishOut };
 }
 
+// ---------------- Civi live civic search (fallback when local district data has no answer) ----------------
+// Calls the Civi hybrid search API (live web sources + open-source models). Only the question text and language are sent.
+const CIVI_ASK_URL = 'https://intake.assistarmy.in/api/civi/ask';
+const LIVE_COPY = {
+  en: { loading: 'Searching live civic records…', badge: 'Live civic search · AI summary of public sources', sources: 'Verified sources', rate: 'Too many live searches right now. Please wait a minute and try again.', fail: 'Live civic search is unavailable right now. Please try again in a moment.' },
+  hi: { loading: 'लाइव नागरिक रिकॉर्ड खोजे जा रहे हैं…', badge: 'लाइव नागरिक खोज · सार्वजनिक स्रोतों का AI सारांश', sources: 'सत्यापित स्रोत', rate: 'अभी बहुत सारी लाइव खोजें हो रही हैं। कृपया एक मिनट रुककर फिर कोशिश करें।', fail: 'लाइव नागरिक खोज अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद फिर कोशिश करें।' },
+};
+const liveT = k => (LIVE_COPY[lang] || LIVE_COPY.en)[k];
+// Representative / office-holder questions: the local engine only gives office pages, never current names.
+const REP_Q = /\b(mlas?|mps?|mlcs?|cm|chief minister|ministers?|mayors?|sarpanch|councillors?|collectors?|dm|dc|governor|vidhayak|sansad)\b|विधायक|सांसद|मुख्यमंत्री|मंत्री|महापौर|सरपंच|जिलाधिकारी|समाहर्ता|ಶಾಸಕ|ಸಂಸದ|ಮುಖ್ಯಮಂತ್ರಿ/i;
+const NO_LOCAL = ['clarify', 'not_in_data', 'out_of_scope', 'officer', 'error'];
+function needsLive(q, a) {
+  if (mode === 'offline' || !navigator.onLine) return false;
+  if (a && a.kind === 'safety') return false;
+  if (REP_Q.test(q)) return true;
+  return !a || !!a.refused || NO_LOCAL.includes(a.kind);
+}
+async function askCivi(query, langCode, timeoutMs = 25000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(CIVI_ASK_URL, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ query: query.slice(0, 400), lang: langCode }), signal: ctrl.signal,
+    });
+    if (res.status === 429) { const e = new Error('rate'); e.status = 429; throw e; }
+    if (!res.ok) throw new Error('civi ' + res.status);
+    const d = await res.json();
+    if (!d || typeof d.answer !== 'string' || !d.answer.trim()) throw new Error('civi empty');
+    return d;
+  } finally { clearTimeout(timer); }
+}
+function showLiveLoading(q) {
+  const box = $('#answer');
+  if (!box.hidden && box.firstChild) { const old = box.cloneNode(true); old.removeAttribute('id'); old.removeAttribute('aria-live'); old.hidden = false; old.querySelector('.controls')?.remove(); $('#history').prepend(old); $('#historyBox').hidden = false; while ($('#history').children.length > 5) $('#history').lastChild.remove(); }
+  box.textContent = ''; box.className = 'answer civi-live civi-loading'; box.dataset.kind = 'civi-loading'; box.dataset.engine = 'civi-live'; box.dataset.tile = '';
+  box.append(el('p', 'q', `${S.f('you')}: “${q}”`));
+  const l = el('p', 'civi-load'); l.append(el('span', 'civi-spinner'), el('span', null, liveT('loading')));
+  l.firstChild.setAttribute('aria-hidden', 'true');
+  box.append(l); box.hidden = false;
+}
+function renderCivi(q, d) {
+  const card = el('section', 'answer civi-live'); card.dataset.kind = 'civi-live'; card.dataset.engine = 'civi-live';
+  card.append(el('p', 'q', `${S.f('you')}: “${q}”`));
+  const head = el('div', 'ans-head'); head.append(el('span', 'ans-badge', liveT('badge'))); card.append(head);
+  if (d.constituency_or_topic) card.append(el('h2', 'civi-topic', String(d.constituency_or_topic)));
+  for (const para of String(d.answer).split(/\n{2,}/)) { const p = el('p', 'civi-answer'); linkify(p, para.replace(/\n/g, ' ')); card.append(p); }
+  const srcs = (Array.isArray(d.sources) ? d.sources : []).filter(s => s && typeof s.url === 'string' && /^https:\/\//.test(s.url));
+  if (srcs.length) {
+    const det = el('details', 'civi-sources'); det.open = true;
+    det.append(el('summary', null, `${liveT('sources')} (${srcs.length})`));
+    const ul = el('ul'); const seen = new Set();
+    for (const s of srcs) {
+      if (seen.has(s.url)) continue; seen.add(s.url);
+      const li = el('li'); const a = link(String(s.title || s.url).slice(0, 140) + ' ↗', s.url);
+      let host = ''; try { host = new URL(s.url).hostname.replace(/^www\./, ''); } catch { }
+      a.append(el('small', 'civi-host', host ? ' · ' + host : ''));
+      li.append(a); ul.append(li);
+    }
+    det.append(ul); card.append(det);
+  }
+  return card;
+}
+
 // ---------------- actions ----------------
 function setMic(state) {
   const mic = $('#mic');
@@ -338,6 +402,24 @@ async function ask(q) {
     if (a.kind !== 'clarify' && agent.ctx.code && (!district || agent.ctx.code !== district.code)) {
       const d = (await data.districtIndex()).find(x => x.code === agent.ctx.code); // a district named in the question becomes the context
       if (d && !district) setDistrict(d);
+    }
+    if (needsLive(q, a)) {
+      showLiveLoading(q);
+      let live = null, liveErr = null;
+      try { live = await askCivi(q, lang); } catch (e) { liveErr = e; }
+      if (live) {
+        const card = renderCivi(q, live);
+        const say = String(live.answer).replace(/https?:\/\/\S+/g, '').replace(/\*\*|__/g, '').slice(0, 600);
+        showCard(card, say, undefined, topicOf(q, 'civi'), say);
+        count('question', { topic: topicOf(q), u: 0 });
+        $('#q').value = ''; busy = false; setMic('idle'); $('#send').disabled = false;
+        return;
+      }
+      if (liveErr && liveErr.status === 429) {
+        const card = el('section', 'answer refused'); card.dataset.kind = 'error'; card.append(el('p', 'q', `${S.f('you')}: “${q}”`), el('p', null, liveT('rate')));
+        showCard(card, ''); $('#q').value = ''; busy = false; setMic('idle'); $('#send').disabled = false; return;
+      }
+      // Live search failed: fall through to the local answer.
     }
     const { card, englishOut } = renderChat(q, a);
     let say = toPlain({ ...a, citations: [], links: [] }).replace(/https?:\/\/\S+/g, '').replace(/\*\*|__/g, '');

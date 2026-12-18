@@ -616,3 +616,22 @@ dialog.sheet h2 { margin: 0 0 16px; font-family: var(--font-display); font-size:
   .notice { flex-wrap: nowrap; max-width: 100%; }
   .notice b { white-space: nowrap; }
 }
+
+/* ---------------- Civi live civic search (fallback) ---------------- */
+.answer.civi-live .civi-topic { font-size: 18px; margin: 6px 0 4px; line-height: 1.35; }
+.answer .civi-load { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--indigo); }
+.answer .civi-spinner { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--border-strong, #cbd5e1); border-top-color: var(--indigo); flex: none; animation: civi-spin 0.8s linear infinite; }
+@keyframes civi-spin { to { transform: rotate(360deg); } }
+.answer .civi-sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+.answer .civi-sources summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--indigo); min-height: 32px; }
+.answer .civi-sources ul { list-style: none; padding-left: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.answer .civi-sources li { margin: 0; max-width: 100%; }
+.answer .civi-sources a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: 100%; overflow-wrap: anywhere; background: var(--tint); border: 1px solid var(--border-strong); border-radius: 9px; padding: 8px 13px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--indigo); text-decoration: none; }
+.answer .civi-sources a:hover, .answer .civi-sources a:focus-visible { background: var(--indigo); color: #FFFFFF; }
+.answer .civi-sources .civi-host { font-weight: 500; opacity: 0.8; font-size: 12px; }
+.answer.civi-live .civi-answer { animation: civi-in 0.25s ease-out; }
+@keyframes civi-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .answer .civi-spinner { animation: none; border-top-color: var(--border-strong, #cbd5e1); border-right-color: var(--indigo); }
+  .answer.civi-live .civi-answer { animation: none; }
+}
