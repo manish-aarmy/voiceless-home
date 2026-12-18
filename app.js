@@ -6,6 +6,7 @@
 import { localName } from './district-names.js';
 import { LANGS, byCode, suggestLang, loadStrings } from './langs.js';
 import { tileAnswer, mapLinks } from './tiles.js';
+import { syncMapLinks, watchMapLinks } from './map-lang.js';
 import { buildEngine } from './engine.js';
 import { Voice, hasRecognition } from './voice.js';
 import { districtAt, getPosition } from './geo.js';
@@ -75,6 +76,7 @@ function applyLang() {
   if (CHAT_PAGE === 'none') $('#chatLink').removeAttribute('href');
   else $('#chatLink').href = `${CHAT_PAGE}?lang=${['en', 'hi', 'mr', 'ta', 'te', 'bn'].includes(lang) ? lang : 'en'}${district ? '&d=' + district.code : ''}`;
   $('#mapLink').href = MAP_BASE + '/';
+  syncMapLinks(document, lang, MAP_BASE); // VL-4: map links carry ?lang=
   renderDistrict();
   renderLangList();
   window.dispatchEvent(new CustomEvent('vh:lang', { detail: { lang } }));
@@ -465,4 +467,5 @@ if (!hasRecognition() && voice.sttMode() === 'none') $('#mic').classList.add('no
 if (firstVisit) renderLangList();
 if (params.get('q')) ask(params.get('q'));
 if (params.get('tile')) runTile(params.get('tile'));
+watchMapLinks(document, () => lang, MAP_BASE); // VL-4
 if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js?base=' + encodeURIComponent(DATA_BASE) + '&code=' + encodeURIComponent(CODE_BASE)).catch(() => { });
