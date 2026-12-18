@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scheme Eligibility Checker · Voiceless · Civi (AI-built, not official../../title>
+<title>Scheme Eligibility Checker · Voiceless · Civi (AI-built, not official)</title>
 <meta name="description" content="Check eligibility for major Government of India welfare schemes with official portal links and required documents. No login, no data stored. AI-built; not an official government website.">
 <meta name="theme-color" content="#162646">
-<link rel="preconnect" href="http../..//fonts.googleapis.com">
-<link rel="preconnect" href="http../..//fonts.gstatic.com" crossorigin>
-<link href="http../..//fonts.googleapis.c../../css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="../../ico../../favicon.svg?v=2" type="ima../../svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="../../icons/favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="../../home.css">
 <style>
   .checker-wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 64px; }
@@ -28,58 +28,58 @@
 <header class="top">
   <div class="bar">
     <div class="brand-group">
-      <a href="../../" class="brand">Voiceless<span class="brand-dot">../../span>Civ../../a>
-      <div class="notice" role="note"><b>Independent AI-Built Civic Guide · Not an Official Govt Porta../../b../../div>
-   ../../div>
+      <a href="../../" class="brand">Voiceless<span class="brand-dot">·</span>Civi</a>
+      <div class="notice" role="note"><b>Independent AI-Built Civic Guide · Not an Official Govt Portal</b></div>
+    </div>
     <div class="nav-right">
-      <a href="../../" class="btn secondary">← Back to Hom../../a>
-      <a href="http../..//map.voiceless.../../" class="btn">790-District Ma../../a>
-   ../../div>
- ../../div>
+      <a href="../../" class="btn secondary">← Back to Home</a>
+      <a href="https://map.voiceless.in/" class="btn">790-District Map</a>
+    </div>
+  </div>
 </header>
 <main class="checker-wrap">
-  <div class="eyebrow"><span class="eyebrow-dot"../../span>ZERO LOGIN · STAYS ON YOUR DEVIC../../div>
-  <h1 class="purpose" style="margin-top:8px;">Check Welfare Scheme Eligibilit../../h1>
-  <p class="hero-sub" style="margin-top:10px;">Filter major central schemes by household need. Always confirm current income thresholds and documents at the official portal or your district office../../p>
+  <div class="eyebrow"><span class="eyebrow-dot"></span>ZERO LOGIN · STAYS ON YOUR DEVICE</div>
+  <h1 class="purpose" style="margin-top:8px;">Check Welfare Scheme Eligibility</h1>
+  <p class="hero-sub" style="margin-top:10px;">Filter major central schemes by household need. Always confirm current income thresholds and documents at the official portal or your district office.</p>
 
   <section class="checker-card" aria-label="Scheme filters">
     <div class="filter-row">
       <label>Category
         <select id="catSel">
-          <option value="all">All categorie../../option>
-          <option value="health">Health &amp; Hospita../../option>
-          <option value="food">Food &amp; Ratio../../option>
-          <option value="pension">Senior &amp; Social Securit../../option>
-          <option value="farmer">Farmers &amp; Rura../../option>
-          <option value="women">Women &amp; Chil../../option>
-       ../../select>
-     ../../label>
+          <option value="all">All categories</option>
+          <option value="health">Health &amp; Hospital</option>
+          <option value="food">Food &amp; Ration</option>
+          <option value="pension">Senior &amp; Social Security</option>
+          <option value="farmer">Farmers &amp; Rural</option>
+          <option value="women">Women &amp; Child</option>
+        </select>
+      </label>
       <label>Age Group
         <select id="ageSel">
-          <option value="all">Any ag../../option>
-          <option value="senior">60+ years (Senior citizen../../option>
-          <option value="adult">18–59 year../../option>
-          <option value="child">Girl chil../../ Studen../../option>
-       ../../select>
-     ../../label>
-   ../../div>
-    <div id="schemeOut" class="scheme-grid"../../div>
- ../../section>
+          <option value="all">Any age</option>
+          <option value="senior">60+ years (Senior citizen)</option>
+          <option value="adult">18–59 years</option>
+          <option value="child">Girl child / Student</option>
+        </select>
+      </label>
+    </div>
+    <div id="schemeOut" class="scheme-grid"></div>
+  </section>
 </main>
 <footer>
   <div class="foot-inner">
-    <p class="nog"><b>Not an official Government of India website../../b> AI-built and AI-developed: mistakes are possible../../p>
-    <p class="small links"><a href="../../">Voiceless Hom../../a> · <a href="http../..//map.voiceless.../../">My District ma../../a> · <a href="../../funding.json">Funding manifes../../a> · <a href="../../privacy.html">Privac../../a../../p>
- ../../div>
+    <p class="nog"><b>Not an official Government of India website.</b> AI-built and AI-developed: mistakes are possible.</p>
+    <p class="small links"><a href="../../">Voiceless Home</a> · <a href="https://map.voiceless.in/">My District map</a> · <a href="../../funding.json">Funding manifest</a> · <a href="../../privacy.html">Privacy</a></p>
+  </div>
 </footer>
 <script>
 const SCHEMES = [
-  { name: 'Ayushman Bharat — PM-JAY', cat: 'health', age: 'all', ministry: 'National Health Authority (MoHFW)', desc: 'Cashless secondary and tertiary hospitalisation cover for eligible families and senior citizens 70+. Verify eligibility on the official NHA beneficiary portal.', url: 'http../..//beneficiary.nha.gov.../../' },
-  { name: 'National Food Security Act (NFSA) Ration Card', cat: 'food', age: 'all', ministry: 'Dept. of Food & Public Distribution', desc: 'Subsidised foodgrains for Priority Household (PHH) and Antyodaya Anna Yojana (AAY) families. Apply or update via your State Food Portal or Taluk office.', url: 'http../..//nfsa.gov.../../' },
-  { name: 'IGNOAPS — Indira Gandhi National Old Age Pension', cat: 'pension', age: 'senior', ministry: 'Ministry of Rural Development (NSAP)', desc: 'Monthly social security pension for eligible senior citizens aged 60+. Confirm current B../../income criteria and pension amount at your Block, Taluk, or Municipal office.', url: 'http../..//nsap.nic.../../' },
-  { name: 'PM-KISAN Samman Nidhi', cat: 'farmer', age: 'adult', ministry: 'Ministry of Agriculture & Farmers Welfare', desc: 'Direct benefit transfer support for eligible landholding farmer families with verified e-KYC and land records.', url: 'http../..//pmkisan.gov.../../' },
-  { name: 'Sukanya Samriddhi Yojana (SSY)', cat: 'women', age: 'child', ministry: 'Ministry of Financ../../ India Post', desc: 'Government-backed long-term savings account for a girl child below 10 years, opened at Post Offices or authorised banks.', url: 'http../..//www.nsiindia.gov.../../' },
-  { name: 'myScheme National Portal', cat: 'all', age: 'all', ministry: 'Digital India Corporation (MeitY)', desc: 'Official Government of India search engine across central and state welfare schemes.', url: 'http../..//www.myscheme.gov.../../' },
+  { name: 'Ayushman Bharat — PM-JAY', cat: 'health', age: 'all', ministry: 'National Health Authority (MoHFW)', desc: 'Cashless secondary and tertiary hospitalisation cover for eligible families and senior citizens 70+. Verify eligibility on the official NHA beneficiary portal.', url: 'https://beneficiary.nha.gov.in/' },
+  { name: 'National Food Security Act (NFSA) Ration Card', cat: 'food', age: 'all', ministry: 'Dept. of Food & Public Distribution', desc: 'Subsidised foodgrains for Priority Household (PHH) and Antyodaya Anna Yojana (AAY) families. Apply or update via your State Food Portal or Taluk office.', url: 'https://nfsa.gov.in/' },
+  { name: 'IGNOAPS — Indira Gandhi National Old Age Pension', cat: 'pension', age: 'senior', ministry: 'Ministry of Rural Development (NSAP)', desc: 'Monthly social security pension for eligible senior citizens aged 60+. Confirm current BPL/income criteria and pension amount at your Block, Taluk, or Municipal office.', url: 'https://nsap.nic.in/' },
+  { name: 'PM-KISAN Samman Nidhi', cat: 'farmer', age: 'adult', ministry: 'Ministry of Agriculture & Farmers Welfare', desc: 'Direct benefit transfer support for eligible landholding farmer families with verified e-KYC and land records.', url: 'https://pmkisan.gov.in/' },
+  { name: 'Sukanya Samriddhi Yojana (SSY)', cat: 'women', age: 'child', ministry: 'Ministry of Finance / India Post', desc: 'Government-backed long-term savings account for a girl child below 10 years, opened at Post Offices or authorised banks.', url: 'https://www.nsiindia.gov.in/' },
+  { name: 'myScheme National Portal', cat: 'all', age: 'all', ministry: 'Digital India Corporation (MeitY)', desc: 'Official Government of India search engine across central and state welfare schemes.', url: 'https://www.myscheme.gov.in/' },
 ];
 function render() {
   const cat = document.getElementById('catSel').value;
@@ -90,7 +90,7 @@ function render() {
   for (const s of list) {
     const div = document.createElement('div');
     div.className = 'scheme-item';
-    div.innerHTML = '<div><span class="scheme-tag"../../span><h3../../h3><p../../p../../div><a class="btn secondary" target="_blank" rel="noopener noreferrer">Official Portal ../../a>';
+    div.innerHTML = '<div><span class="scheme-tag"></span><h3></h3><p></p></div><a class="btn secondary" target="_blank" rel="noopener noreferrer">Official Portal ↗</a>';
     div.querySelector('.scheme-tag').textContent = s.ministry;
     div.querySelector('h3').textContent = s.name;
     div.querySelector('p').textContent = s.desc;
