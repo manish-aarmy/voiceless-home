@@ -37,9 +37,9 @@
 <meta name="chat-proxy" content="https://ask-my-district.voiceless-in.workers.dev/v1">
 <!-- Same Worker, only if Bhashini keys are set on it. Empty = phone's own voice only. -->
 <meta name="voice-proxy" content="">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-mono-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="icons/favicon.ico?v=2" sizes="48x48">
@@ -166,7 +166,7 @@
       </div>
     </div>
     <div class="demo-frame" data-demo-video="/videos/civi-demo-v3_1.mp4" data-demo-poster="/videos/civi-demo-v3_1-poster.webp" data-demo-label="Voiceless Civi 58-second live product walkthrough">
-      <button type="button" class="demo-play" aria-label="Play the 58-second Voiceless live walkthrough video">
+      <button type="button" class="demo-play" aria-label="Play · 0:58 — 58-second Voiceless live walkthrough video">
         <img src="/videos/civi-demo-v3_1-poster.webp" alt="My District map showing Bengaluru Urban with district details and links to legal aid, RTI writer and schemes" width="1280" height="720" loading="lazy" decoding="async">
         <span class="demo-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11.04-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14z"/></svg></span>
         <span class="demo-play-tag" aria-hidden="true">&#9654; Play &middot; 0:58</span>

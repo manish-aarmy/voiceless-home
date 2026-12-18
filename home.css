@@ -1,3 +1,11 @@
+/* Self-hosted web fonts (latin + latin-ext); replaces the render-blocking Google Fonts stylesheet. */
+@font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/instrument-sans-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/instrument-sans-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 600 700; font-display: swap; src: url('/fonts/fraunces-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 600 700; font-display: swap; src: url('/fonts/fraunces-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/ibm-plex-mono-400-latin.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/ibm-plex-mono-500-latin.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/ibm-plex-mono-600-latin.woff2') format('woff2'); }
 /* Voiceless · Civi — Editorial Civic-Tech Design System (v2026.12)
    Warm archival paper ground, deep civic indigo, terracotta & emerald accents,
    48px+ mobile tap targets, WCAG AA+ contrast, offline-first system fallbacks. */
@@ -571,3 +579,40 @@ dialog.sheet h2 { margin: 0 0 16px; font-family: var(--font-display); font-size:
 .demo-play-btn svg { width: 34px; height: 34px; margin-left: 4px; }
 .demo-play-tag { position: absolute; left: 14px; bottom: 14px; padding: 5px 12px; border-radius: 999px; background: rgba(11, 18, 32, 0.78); color: #fff; font-size: 13px; font-weight: 600; }
 @media (max-width: 640px) { .demo-frame { border-radius: var(--radius-md); } .demo-play-btn { width: 56px; height: 56px; } .demo-play-btn svg { width: 26px; height: 26px; } .demo-play-tag { left: 8px; bottom: 8px; font-size: 12px; } }
+
+/* Auth + intake styles (kept render-blocking here so the header Sign In button never reflows after first paint) */
+    .vl-auth-btn{background:#162646;color:#fff;border:1px solid rgba(22,38,70,.25);padding:7px 13px;border-radius:999px;font:600 13px/1 'Instrument Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+    .vl-auth-btn:hover{background:#1f3561}
+    .vl-user-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:999px;background:#eef3fb;border:1px solid #c5d4ee;color:#162646;font:600 12.5px/1 'Instrument Sans',system-ui,sans-serif}
+    .vl-user-pill button{background:none;border:none;color:#475569;text-decoration:underline;cursor:pointer;font-size:12px}
+    .vl-intake-band{max-width:1040px;margin:28px auto 8px;padding:24px;border-radius:18px;background:linear-gradient(180deg,#ffffff,#f7f9fc);border:1px solid #d7e1ef;box-shadow:0 12px 32px rgba(22,38,70,.08)}
+    .vl-intake-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:start}
+    .vl-intake-band h2{font-family:'Fraunces',Georgia,serif;color:#162646;margin:4px 0 8px;font-size:24px;line-height:1.2}
+    .vl-intake-band p.vl-sub{color:#475569;font-size:14.5px;line-height:1.55;margin:0 0 10px}
+    .vl-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#14532d}
+    .vl-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .vl-f{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+    .vl-f label{font-size:12.5px;font-weight:600;color:#1e293b}
+    .vl-f input,.vl-f select,.vl-f textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14.5px;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#0f172a}
+    .vl-f input:focus,.vl-f select:focus,.vl-f textarea:focus{outline:2px solid rgba(20,83,45,.25);border-color:#14532d}
+    .vl-submit{width:100%;padding:12px 16px;border:none;border-radius:10px;background:#14532d;color:#fff;font:700 15px/1.2 'Instrument Sans',system-ui,sans-serif;cursor:pointer}
+    .vl-submit:hover{background:#166534}
+    .vl-msg{margin-top:10px;font-size:14px;line-height:1.45;min-height:20px}
+    .vl-msg.ok{color:#14532d;font-weight:600}
+    .vl-msg.err{color:#b91c1c;font-weight:600}
+    .vl-modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.62);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:120;padding:16px}
+    .vl-modal-bg.open{display:flex}
+    .vl-modal{width:100%;max-width:420px;background:#fff;border:1px solid #d7e1ef;border-radius:16px;padding:24px;box-shadow:0 24px 60px rgba(15,23,42,.3);position:relative;color:#0f172a}
+    .vl-modal-x{position:absolute;top:12px;right:12px;background:none;border:none;font-size:22px;color:#64748b;cursor:pointer;padding:4px 8px}
+    .vl-tabs{display:flex;gap:8px;margin:10px 0 16px;border-bottom:1px solid #e2e8f0;padding-bottom:10px}
+    .vl-tab{background:none;border:none;padding:6px 12px;border-radius:7px;font-weight:600;font-size:14px;color:#64748b;cursor:pointer}
+    .vl-tab.active{background:#e7f3ec;color:#14532d}
+    @media(max-width:780px){.vl-intake-grid,.vl-row2{grid-template-columns:1fr}}
+
+/* Header notice pill: keep the label + More on one line on tablet/desktop so font swaps cannot change header height.
+   If a long translation does not fit, the whole pill wraps below the brand instead of breaking inside. */
+@media (min-width: 641px) {
+  .brand-group { flex: 1 1 auto; }
+  .notice { flex-wrap: nowrap; max-width: 100%; }
+  .notice b { white-space: nowrap; }
+}
