@@ -45,12 +45,12 @@ let autoSpeak = ls.get('vh-autospeak') !== '0';
 let busy = false, pendingTile = null, lastSpoken = null, voiceNote = '', booted = false;
 const voice = new Voice({ proxy: VOICE_PROXY, onState: s => { document.body.dataset.speaking = s === 'speaking' ? '1' : ''; } });
 
-window.VH = { agent, voice, state: () => ({ lang, district, mode, ready: booted, engine: agent.llm ? agent.llm.provider : 'offline', lastSpoken, voiceNote }) }; // for tests
+window.VH = { agent, voice, setLang: code => setLang(code), setDistrict: d => setDistrict(d), state: () => ({ lang, district, mode, ready: booted, engine: agent.llm ? agent.llm.provider : 'offline', lastSpoken, voiceNote }) }; // for tests
 
 // ---------------- anonymous counts (no cookies, no IDs, no question text) ----------------
 const counted = [];
 function count(t, extra = {}) {
-  if (!PROXY || mode === 'offline' || navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+  if (!PROXY || mode === 'offline' || navigator.doNotTrack === '1' || navigator.globalPrivacyControl || location.hostname === '127.0.0.1' || location.hostname === 'localhost') return;
   const ev = { t, lang, ...extra }; counted.push(ev);
   try { fetch(PROXY.replace(/\/$/, '') + '/event', { method: 'POST', body: JSON.stringify(ev), headers: { 'content-type': 'text/plain' }, keepalive: true, credentials: 'omit' }).catch(() => { }); } catch { }
 }
@@ -77,6 +77,7 @@ function applyLang() {
   $('#mapLink').href = MAP_BASE + '/';
   renderDistrict();
   renderLangList();
+  window.dispatchEvent(new CustomEvent('vh:lang', { detail: { lang } }));
 }
 function renderLangList() {
   const box = $('#langList'); box.textContent = '';
@@ -378,7 +379,8 @@ if (params.get('d')) { const code = Number(params.get('d')); const d = (await da
 applyLang(); configure(); booted = true;
 try { if (!sessionStorage.getItem('vh-counted')) { sessionStorage.setItem('vh-counted', '1'); count('visit'); } } catch { }
 if (!hasRecognition() && voice.sttMode() === 'none') $('#mic').classList.add('nostt');
-if (firstVisit) { renderLangList(); try { $('#langSheet').showModal(); } catch { } }
+// Header has instant EN / हिन्दी / ಕನ್ನಡ + 10-language switcher; do not block first paint with a modal.
+if (firstVisit) renderLangList();
 if (params.get('q')) ask(params.get('q'));
 if (params.get('tile')) runTile(params.get('tile'));
 if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js?base=' + encodeURIComponent(DATA_BASE) + '&code=' + encodeURIComponent(CODE_BASE)).catch(() => { });
