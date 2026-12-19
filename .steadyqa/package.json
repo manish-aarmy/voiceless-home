@@ -1,0 +1,13 @@
+{
+  "name": "steadyqa-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SteadyQA non-destructive Playwright E2E suite (runs against the live/staging URL in BASE_URL).",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

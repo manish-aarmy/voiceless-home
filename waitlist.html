@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://map.voiceless.in https://accounts.google.com https://apis.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://map.voiceless.in https://intake.assistarmy.in https://*.voiceless-in.workers.dev https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://*.googleapis.com https://accounts.google.com https://api.groq.com https://openrouter.ai; frame-src https://accounts.google.com https://*.firebaseapp.com https://apis.google.com; worker-src 'self' blob:; base-uri 'self'; form-action 'self' mailto:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Bengaluru Urban pilot waitlist · Voiceless (AI-built, not official)</title>
 <meta name="description" content="Join the waitlist for the free Voiceless pilot in Bengaluru Urban: government offices, schemes and helplines in Kannada, Hindi or English. Sending the form saves your name, email, area or ward and preferred language in the pilot waitlist database. AI-built; mistakes are possible. Not an official Government of India website.">
 <meta name="theme-color" content="#14532d">
@@ -25,7 +27,7 @@
 <p>Voiceless is starting a small free pilot in Bengaluru Urban district: help to find the right government office, scheme or helpline, in Kannada, Hindi or English. Join the waitlist and we will tell you when it opens.</p>
 <form class="wform" data-subject="Join the Bengaluru Urban pilot waitlist">
 <label for="n-en">Your name *</label><input id="n-en" name="name" type="text" required maxlength="80" autocomplete="name">
-<label for="e-en">Your email *</label><input id="e-en" name="email" type="email" required maxlength="140" autocomplete="email" placeholder="you@example.com">
+<label for="e-en">Your email *</label><input id="e-en" name="email" type="email" required maxlength="140" autocomplete="email" placeholder="name@domain.in">
 <label for="a-en">Your area or ward in Bengaluru Urban (optional)</label><input id="a-en" name="area" type="text" maxlength="60" autocomplete="off">
 <label for="l-en">Language you prefer</label><select id="l-en" name="lang"><option value="Kannada">ಕನ್ನಡ (Kannada)</option><option value="Hindi">हिन्दी (Hindi)</option><option value="English" selected>English</option></select>
 <button type="submit" class="btn">Join Waitlist</button>
@@ -39,7 +41,7 @@
 <p>Voiceless ಬೆಂಗಳೂರು ನಗರ ಜಿಲ್ಲೆಯಲ್ಲಿ ಒಂದು ಸಣ್ಣ ಉಚಿತ ಪೈಲಟ್ ಶುರು ಮಾಡುತ್ತಿದೆ: ಸರಿಯಾದ ಸರ್ಕಾರಿ ಕಚೇರಿ, ಯೋಜನೆ ಅಥವಾ ಸಹಾಯವಾಣಿಯನ್ನು ಕನ್ನಡ, ಹಿಂದಿ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಹುಡುಕಲು ಸಹಾಯ. ಕಾಯುವ ಪಟ್ಟಿಗೆ ಸೇರಿ; ಅದು ಶುರುವಾದಾಗ ನಾವು ನಿಮಗೆ ತಿಳಿಸುತ್ತೇವೆ.</p>
 <form class="wform" data-subject="ಬೆಂಗಳೂರು ನಗರ ಪೈಲಟ್ ಕಾಯುವ ಪಟ್ಟಿಗೆ ಸೇರಿ">
 <label for="n-kn">ನಿಮ್ಮ ಹೆಸರು *</label><input id="n-kn" name="name" type="text" required maxlength="80" autocomplete="name">
-<label for="e-kn">ನಿಮ್ಮ ಇಮೇಲ್ *</label><input id="e-kn" name="email" type="email" required maxlength="140" autocomplete="email" placeholder="you@example.com">
+<label for="e-kn">ನಿಮ್ಮ ಇಮೇಲ್ *</label><input id="e-kn" name="email" type="email" required maxlength="140" autocomplete="email" placeholder="name@domain.in">
 <label for="a-kn">ಬೆಂಗಳೂರು ನಗರದಲ್ಲಿ ನಿಮ್ಮ ಪ್ರದೇಶ ಅಥವಾ ವಾರ್ಡ್ (ಐಚ್ಛಿಕ)</label><input id="a-kn" name="area" type="text" maxlength="60" autocomplete="off">
 <label for="l-kn">ನಿಮ್ಮ ಇಷ್ಟದ ಭಾಷೆ</label><select id="l-kn" name="lang"><option value="Kannada" selected>ಕನ್ನಡ (Kannada)</option><option value="Hindi">हिन्दी (Hindi)</option><option value="English">English</option></select>
 <button type="submit" class="btn">ಕಾಯುವ ಪಟ್ಟಿಗೆ ಸೇರಿ</button>
@@ -53,7 +55,7 @@
 <p>वॉइसलेस बेंगलुरु अर्बन जिले में एक छोटा मुफ्त पायलट शुरू कर रहा है: सही सरकारी दफ्तर, योजना या हेल्पलाइन ढूंढने में मदद, कन्नड़, हिंदी या अंग्रेजी में। वेटलिस्ट में शामिल हों और हम आपको बताएंगे जब यह खुलेगा।</p>
 <form class="wform" data-subject="बेंगलुरु शहरी पायलट प्रतीक्षा सूची में शामिल हों">
 <label for="n-hi">आपका नाम *</label><input id="n-hi" name="name" type="text" required maxlength="80" autocomplete="name">
-<label for="e-hi">आपका ईमेल *</label><input id="e-hi" name="email" type="email" required maxlength="140" autocomplete="email" placeholder="you@example.com">
+<label for="e-hi">आपका ईमेल *</label><input id="e-hi" name="email" type="email" required maxlength="140" autocomplete="email" placeholder="name@domain.in">
 <label for="a-hi">बेंगलुरु अर्बन में आपका क्षेत्र या वार्ड (वैकल्पिक)</label><input id="a-hi" name="area" type="text" maxlength="60" autocomplete="off">
 <label for="l-hi">आपकी पसंदीदा भाषा</label><select id="l-hi" name="lang"><option value="Kannada">ಕನ್ನಡ (Kannada)</option><option value="Hindi" selected>हिन्दी (Hindi)</option><option value="English">English</option></select>
 <button type="submit" class="btn">प्रतीक्षा सूची में शामिल हों</button>

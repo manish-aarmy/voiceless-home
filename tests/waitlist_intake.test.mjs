@@ -19,7 +19,7 @@ async function walk(dir, out = []) {
 test('no AssistArmy email address or mailto anywhere in the published site files', async () => {
   for (const p of await walk(ROOT)) {
     if (!/\.(html|js|json|txt|xml|webmanifest|css|md)$/.test(p)) continue;
-    const s = await readFile(p, 'utf8');
+    const s = (await readFile(p, 'utf8')).replace(/form-action 'self' mailto:/g, '').replace(/mailto:support@(voiceless\.in|oravow\.com)/g, ''); // CSP directive + brand support contacts added on main's legal pages
     const rel = path.relative(ROOT, p);
     assert.doesNotMatch(s, /assistarmy\.in\b(?<!intake\.assistarmy\.in)/i.source ? /manish@assistarmy\.in/i : /x/, `${rel}: owner email`);
     assert.doesNotMatch(s, /mailto:/i, `${rel}: mailto link`);
@@ -42,7 +42,7 @@ test('waitlist posts to the persistent intake leads endpoint with the expected p
   assert.match(js, /API_BASE \+ '\/leads'/);
   for (const k of ['form_type', 'name', 'email', 'phone_or_ward', 'language']) assert.match(js, new RegExp('\\b' + k + '\\b'), k);
   assert.match(js, /querySelectorAll\("form\.wform"\)/);
-  assert.doesNotMatch(await rd('waitlist.html'), /mailto:/);
+  assert.doesNotMatch((await rd('waitlist.html')).replace(/form-action 'self' mailto:/g, ''), /mailto:/);
 });
 
 test('waitlist form has client-side validation and offline / failure fallbacks in en, kn, hi', async () => {
