@@ -5,7 +5,7 @@
   "type": "individual",
   "role": "owner",
   "name": "Manish Kumar",
-  "email": "manish@assistarmy.in",
+  "email": "",
   "description": "Owner and maintainer (personally) of My District (map.voiceless.in), an unofficial, AI-built, open-source map that explains Government of India data for every district in plain language, with a complaint and RTI helper, a scheme finder and six languages. Seeking an initial ₹1 crore (₹1,00,00,000) to work on social causes in this space over about 12-18 months.",
   "webpageUrl": {
    "url": "https://map.voiceless.in/"
@@ -44,7 +44,7 @@
     "guid": "bank-transfer",
     "type": "bank",
     "address": "",
-    "description": "Bank transfer to the owner's current account, or through a non-profit fiscal sponsor or partner entity that can accept the money. Bank details are shared privately on request; they are never published here. Contact: manish@assistarmy.in."
+    "description": "Bank transfer to the owner's current account, or through a non-profit fiscal sponsor or partner entity that can accept the money. Bank details are shared privately on request; they are never published here."
    }
   ],
   "plans": [
