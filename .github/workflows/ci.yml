@@ -1,0 +1,29 @@
+name: Site checks
+# Unit tests and a browser check for the voiceless.in home page. Nothing is deployed from here (GitHub Pages builds from main).
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: node --test tests/*.test.mjs
+      - name: Browser check (VL-4 map links carry the language)
+        run: |
+          pip install playwright==1.65.3
+          python -m playwright install --with-deps chromium
+          python -m http.server 8000 --bind 127.0.0.1 > /tmp/http.log 2>&1 &
+          for i in $(seq 1 20); do curl -sf http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
+          python tests/qa_vl4_browser.py http://127.0.0.1:8000

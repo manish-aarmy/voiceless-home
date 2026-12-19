@@ -5,7 +5,7 @@ const VERSION = 'vh-11';
 const BASE = new URL(location).searchParams.get('base') || '..';
 const B = BASE.replace(/\/$/, '');
 const C = (new URL(location).searchParams.get('code') || BASE).replace(/\/$/, ''); // where civic-tools/ lives
-const SHELL = ['./', 'index.html', 'home.css', 'app.js', 'civi-ui.js', 'funding.json', 'langs.js', 'tiles.js', 'engine.js', 'voice.js', 'geo.js', 'topics.js', 'strings/en.js', 'strings/hi.js', 'manifest.webmanifest', 'privacy.html', 'booking-widget.js', 'intake-auth.js'];
+const SHELL = ['./', 'index.html', 'home.css', 'app.js', 'map-lang.js', 'civi-ui.js', 'funding.json', 'langs.js', 'tiles.js', 'engine.js', 'voice.js', 'geo.js', 'topics.js', 'strings/en.js', 'strings/hi.js', 'manifest.webmanifest', 'privacy.html', 'booking-widget.js', 'intake-auth.js'];
 const CODE = ['data.js', 'agent.js', 'llm.js', 'offline.js', 'tools.js', 'guards.js', 'i18n.js', 'helpline-tools.js', 'helpline-resolve.js'].map(f => `${C}/civic-tools/src/${f}`);
 const DATA = [...CODE, ...['api/v1/districts.json', 'api/v1/states.json', 'api/v1/meta.json', 'data/schemes.json', 'data/act.json'].map(p => `${B}/${p}`)];
 
